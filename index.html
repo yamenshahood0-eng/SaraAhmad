@@ -1173,22 +1173,26 @@ footer p{
 
 <script>
 
+/* =========================================
+   عداد حفل زفاف سارة وأحمد
+   الموعد:
+   20 / 8 / 2026
+   الساعة 8:00 مساءً
+========================================= */
+
 function updateCountdown() {
 
-    const weddingDate = new Date(
-        2026,
-        7,
-        20,
-        20,
-        0,
-        0
-    );
+    // وقت العرس حسب توقيت جهاز الزائر
+    const weddingDate = new Date(2026, 7, 20, 20, 0, 0);
 
+    // الوقت الحالي
     const now = new Date();
 
-    const difference =
-        weddingDate.getTime() - now.getTime();
+    // الفرق بين الموعدين
+    const difference = weddingDate.getTime() - now.getTime();
 
+
+    // إذا وصل موعد العرس
     if (difference <= 0) {
 
         document.getElementById("days").textContent = "00";
@@ -1199,25 +1203,35 @@ function updateCountdown() {
         return;
     }
 
+
+    // حساب الأيام
     const days = Math.floor(
         difference / (1000 * 60 * 60 * 24)
     );
 
+
+    // حساب الساعات
     const hours = Math.floor(
-        (difference % (1000 * 60 * 60 * 24)) /
-        (1000 * 60 * 60)
+        (difference % (1000 * 60 * 60 * 24))
+        / (1000 * 60 * 60)
     );
 
+
+    // حساب الدقائق
     const minutes = Math.floor(
-        (difference % (1000 * 60 * 60)) /
-        (1000 * 60)
+        (difference % (1000 * 60 * 60))
+        / (1000 * 60)
     );
 
+
+    // حساب الثواني
     const seconds = Math.floor(
-        (difference % (1000 * 60)) /
-        1000
+        (difference % (1000 * 60))
+        / 1000
     );
 
+
+    // عرض الأرقام
     document.getElementById("days").textContent =
         String(days).padStart(2, "0");
 
@@ -1231,10 +1245,14 @@ function updateCountdown() {
         String(seconds).padStart(2, "0");
 }
 
+
+// تشغيل العداد فورًا
 updateCountdown();
 
+// تحديثه كل ثانية
 setInterval(updateCountdown, 1000);
 
+</script>
 
 
 /* =====================================
